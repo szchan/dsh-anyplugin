@@ -218,7 +218,7 @@ at a build step:
   the same `installPlugin` the CLI calls (D49) — so the manifest, version,
   compile and grant checks are the CLI's. The client's path is the only field
   read; scope and grants from the client are ignored, and a refusal is the
-  CLI's typed `{code, reason}` with HTTP 400. Both routes are loopback-only:
+  CLI's typed `{code, reason}` with HTTP 400. All three routes are loopback-only:
   the normalized `Host` (port and one trailing dot removed) must be
   `127.0.0.1`, `localhost` or `::1`, because after DNS rebinding a browser's
   `Host` is the attacker's name and an `Origin`/`Host` comparison would be
