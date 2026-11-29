@@ -338,7 +338,7 @@ edit.
 ```json
 {
   "version": 1,
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "entries": [
     {
       "id": "F1",
@@ -667,7 +667,8 @@ edit.
         "2026-11-24 run 45383959106 (head 85b5040): check:pack failed at 212,994 bytes against the then-204,800 ceiling; the log then printed `verify skipped at least one test` for both pins",
         "2026-11-24 run 45376277941 (head 06cab40): install smoke failed with `child anyplugin.claude-code~3askill-smoke#hook is not active`; the same skip sentence followed",
         "`.github/workflows/verify.yml:187-192` runs verify, prints the log, then greps for `^ℹ skipped 0$` regardless of the exit status",
-        "2026-11-27: still open; #292 unchanged; no fix in the window and no new failed run to add"
+        "2026-11-27: still open; #292 unchanged; no fix in the window and no new failed run to add",
+        "2026-11-28: still open; #292 unchanged; 0 failed CI runs in the 1-day window; the workflow still greps `^ℹ skipped 0$` regardless of the verify exit status"
       ],
       "owner": "the master",
       "reviewBy": "2026-11-30"
@@ -684,10 +685,29 @@ edit.
         "2026-11-24 local verify attempts at ~17:14Z: `the real DSH_HOME /home/szchan/.dsh changed during the boot: 2 path(s), e.g. profiles/desktop/.dsh-mattskillsdeck-cache/logs, .../2026-11-24.log`; two consecutive attempts failed on the same path",
         "`scripts/profile-boot.mjs:67` excludes only `sessions` and `storages` under the home; the profile fingerprint excludes nothing",
         "same tree: check:arch 21 packages/74 files, check:features 6 tables/72 paths, check:decisions 94, check:audit 23 entries/3 reports; main CI run 45420314557 green",
-        "2026-11-27: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-27.log`; the suite alone passed with 0 skipped"
+        "2026-11-27: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-27.log`; the suite alone passed with 0 skipped",
+        "2026-11-28: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-28.log`; the suite alone passed 1,297 tests, 0 skipped"
       ],
       "owner": "the master",
       "reviewBy": "2026-11-30"
+    },
+    {
+      "id": "F25",
+      "title": "The audit report chain is stacking because the merge path is stalled",
+      "mechanism": "reviewer",
+      "status": "open",
+      "artifact": "docs/AUDIT.md",
+      "tracking": "#300",
+      "rationale": "main has not moved since 2026-11-24: four PRs are open, including the two green audit report PRs #296 and #298, while the latest audit report on main is 2026-11-23. The F23/F24 ledger entries therefore exist only on those PRs. Each daily pass now carries the prior unmerged passes; this pass carries #296 and #298 and opens a third report PR. The audit cannot approve, merge or close, so only the master's merge path can drain the queue. Proposed, not written: when a report PR is open, the next pass appends its report to that PR instead of opening another, or the audit pauses until the queue clears; the master decides.",
+      "evidence": [
+        "2026-11-28: `git log origin/main -1` is `a9eb5b8`; main has 0 commits since 2026-11-24",
+        "open: #296 (2026-11-24, head `eba4e9a`, green, open 4 days), #298 (2026-11-27, head `7965566`, green, open 1 day), #291 (product, head `27bf420`, green), #299 (arch docs, head `7e30f58`)",
+        "main's latest report is `docs/audits/2026-11-23.md`; F23/F24 are only on #296/#298; this pass's branch carries both as `a5e2ce4` and `1e8fcb0`",
+        "#300 is the tracking issue; the audit does not approve, merge or close it or any of the PRs",
+        "proposed decision, not written: at most one open audit report PR at a time"
+      ],
+      "owner": "the master",
+      "reviewBy": "2026-12-05"
     }
   ]
 }
