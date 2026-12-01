@@ -338,7 +338,7 @@ edit.
 ```json
 {
   "version": 1,
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "entries": [
     {
       "id": "F1",
@@ -518,7 +518,7 @@ edit.
       "artifact": ".dsh/skills/dsh-anyplugin-audit/SKILL.md",
       "rationale": "86 % of 25,772 bash calls in the baseline prefix cd <dir> && although the harness has workdir. The isolation example in docs/WORKFLOW.md ended in a cd and now passes workdir as the per-call directory instead; the audit skill states the mapping. This is accepted, not enforced: a hook sees the literal cd but not the intent behind it — a deliberate cwd change (a subdirectory, or a guard-rail cd before a destructive command) and a redundant prefix look identical to a policy, so refusing the shape would fail legitimate calls. The daily digest counts the ratio and the next pass re-decides the risk on reviewBy.",
       "owner": "the master",
-      "reviewBy": "2026-11-30",
+      "reviewBy": "2026-12-07",
       "evidence": [
         "2026-11-22 evidence: 22,111/25,772 cd prefixes; 1,272 workdir",
         "2026-11-23 evidence: 12,415/14,180 cd prefixes (88%), 501 workdir (4%)",
@@ -535,7 +535,7 @@ edit.
       "artifact": ".dsh/skills/dsh-anyplugin-audit/SKILL.md",
       "rationale": "950 npm run verify vs 325 narrow check runs in the window. The skill gives the narrow-first order (check:decisions, check:arch, a single test file) and keeps verify for the pre-push gate. Accepted, not enforced: a script cannot know whether the edit touched a gate or whether this is the one run that belongs before a push, so a rule on top of verify would either duplicate the gate or count a legitimate first run as waste. The digest re-reads the ratio and the next pass re-decides the risk on reviewBy.",
       "owner": "the master",
-      "reviewBy": "2026-11-30",
+      "reviewBy": "2026-12-07",
       "evidence": [
         "2026-11-22 evidence: 950 verify, 325 check:*",
         "2026-11-23 evidence: 239 verify, 137 check:*",
@@ -552,7 +552,7 @@ edit.
       "artifact": ".dsh/skills/dsh-anyplugin-audit/SKILL.md",
       "rationale": "sed 5,966 and grep 4,951 calls against read 1,148. The shell forms evade the file-access sandbox and the read tool line discipline, and they cost more tokens for the same context. The skill states the tool mapping. Accepted, not enforced: the guard sees sed/grep/cat in a command string but not whether it reads a file (the mapping applies) or filters a pipe or log (the shell form is the right one), so a deny rule would refuse legitimate pipelines. The digest re-reads the counts and the next pass re-decides the risk on reviewBy.",
       "owner": "the master",
-      "reviewBy": "2026-11-30",
+      "reviewBy": "2026-12-07",
       "evidence": [
         "2026-11-22 evidence: sed 5,966, grep 4,951, read 1,148",
         "2026-11-23 evidence: sed 2,126 + grep 2,153 vs read 607",
@@ -673,10 +673,11 @@ edit.
         "`.github/workflows/verify.yml:187-192` runs verify, prints the log, then greps for `^ℹ skipped 0$` regardless of the exit status",
         "2026-11-27: still open; #292 unchanged; no fix in the window and no new failed run to add",
         "2026-11-28: still open; #292 unchanged; 0 failed CI runs in the 1-day window; the workflow still greps `^ℹ skipped 0$` regardless of the verify exit status",
-        "2026-11-29: still open; #292 unchanged; 0 failed CI runs in the 1-day window; the workflow is unchanged"
+        "2026-11-29: still open; #292 unchanged; 0 failed CI runs in the 1-day window; the workflow is unchanged",
+        "2026-11-30: still open; #292 unchanged; 0 failed CI runs in the 1-day window; the workflow is unchanged"
       ],
       "owner": "the master",
-      "reviewBy": "2026-11-30"
+      "reviewBy": "2026-12-07"
     },
     {
       "id": "F24",
@@ -692,10 +693,11 @@ edit.
         "same tree: check:arch 21 packages/74 files, check:features 6 tables/72 paths, check:decisions 94, check:audit 23 entries/3 reports; main CI run 45420314557 green",
         "2026-11-27: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-27.log`; the suite alone passed with 0 skipped",
         "2026-11-28: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-28.log`; the suite alone passed 1,297 tests, 0 skipped",
-        "2026-11-29: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-29.log`; the suite alone passed 1,297 tests, 0 skipped"
+        "2026-11-29: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-29.log`; the suite alone passed 1,297 tests, 0 skipped",
+        "2026-11-30: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-30.log` plus dsh-market state; the suite alone passed 1,297 tests, 0 skipped after the stale worktrees were pruned"
       ],
       "owner": "the master",
-      "reviewBy": "2026-11-30"
+      "reviewBy": "2026-12-07"
     },
     {
       "id": "F25",
@@ -704,17 +706,36 @@ edit.
       "status": "open",
       "artifact": "docs/AUDIT.md",
       "tracking": "#300",
-      "rationale": "main has not moved since 2026-11-24: six PRs are open, including three green audit report PRs #296, #298 and #302, while the latest audit report on main is 2026-11-23. The F23/F24 ledger entries therefore exist only on those PRs. Each daily pass now carries the prior unmerged passes; this pass carries all three and opens a fourth report PR. The audit cannot approve, merge or close, so only the master's merge path can drain the queue. Proposed, not written: when a report PR is open, the next pass appends its report to that PR instead of opening another, or the audit pauses until the queue clears; the master decides.",
+      "rationale": "main has not moved since 2026-11-24: seven PRs are open, including four green audit report PRs #296, #298, #302 and #304, while the latest audit report on main is 2026-11-23. The F23/F24 ledger entries therefore exist only on those PRs. Each daily pass now carries the prior unmerged passes; this pass carries all four and opens a fifth report PR. The audit cannot approve, merge or close, so only the master's merge path can drain the queue. Proposed, not written: when a report PR is open, the next pass appends its report to that PR instead of opening another, or the audit pauses until the queue clears; the master decides.",
       "evidence": [
         "2026-11-28: `git log origin/main -1` is `a9eb5b8`; main has 0 commits since 2026-11-24",
         "open: #296 (2026-11-24, head `eba4e9a`, green, open 4 days), #298 (2026-11-27, head `7965566`, green, open 1 day), #291 (product, head `27bf420`, green), #299 (arch docs, head `7e30f58`)",
         "main's latest report is `docs/audits/2026-11-23.md`; F23/F24 are only on #296/#298; this pass's branch carries both as `a5e2ce4` and `1e8fcb0`",
         "#300 is the tracking issue; the audit does not approve, merge or close it or any of the PRs",
         "proposed decision, not written: at most one open audit report PR at a time",
-        "2026-11-29: six PRs open (#303/#302/#299/#298/#296/#291); main still 0 commits since 2026-11-24; three report PRs open, this pass is the fourth"
+        "2026-11-29: six PRs open (#303/#302/#299/#298/#296/#291); main still 0 commits since 2026-11-24; three report PRs open, this pass is the fourth",
+        "2026-11-30: seven PRs open (#304/#303/#302/#299/#298/#296/#291); main still 0 commits since 2026-11-24; four report PRs open, this pass is the fifth"
       ],
       "owner": "the master",
       "reviewBy": "2026-12-05"
+    },
+    {
+      "id": "F26",
+      "title": "Guard status is unavailable when a registered worktree path is missing",
+      "mechanism": "hook",
+      "status": "open",
+      "artifact": "scripts/guard-status.mjs",
+      "tracking": "#306",
+      "rationale": "`npm run guard:status` walks every registered worktree and calls `git -C <path> rev-parse --path-format=absolute --git-path hooks` from `scripts/guard-hooks.mjs:22`. When a registered path has been removed from disk (here `/tmp/anyplugin-wt/check-52`), the child process exits 128 and `guard-status.mjs:166` throws, so the status tool prints no report and the digest says `guard: unavailable ... install state unknown`. The repo had 192 registered worktrees and 16 prunable ones. The audit pruned those 16 stale registrations as an operator cleanup; the status is current again and the guard test passes, but the probe still crashes on the next missing registered path. The guard is firing (the structured log records a live denial at 2026-12-01T02:39:15). Fix: treat a missing registered path as stale/prunable, skip its hook probe, and still report the managed block and hook; add a fixture for a registered-but-missing path.",
+      "evidence": [
+        "2026-11-30 guard:status exit 1: `fatal: cannot change to '/tmp/anyplugin-wt/check-52': No such file or directory`, thrown from `scripts/guard-hooks.mjs:22` via `guard-status.mjs:166`",
+        "`git worktree list` has 192 entries, 16 prunable; the first missing path aborts the whole probe",
+        "2026-11-30 digest: `guard: **unavailable**: unparsable guard-status output (exit 1) ... install state unknown`; structured log still has a live denial at 2026-12-01T02:39:15",
+        "2026-11-30 after `git worktree prune -v`: 16 stale registrations removed (check-52 first); `guard:status` current and the hook current; the probe still has the crash for the next missing path, so F26 stays open",
+        "#306 is the tracking issue; the audit does not fix or merge it"
+      ],
+      "owner": "the master",
+      "reviewBy": "2026-12-07"
     }
   ]
 }
