@@ -338,7 +338,7 @@ edit.
 ```json
 {
   "version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "entries": [
     {
       "id": "F1",
@@ -524,7 +524,8 @@ edit.
         "2026-11-23 evidence: 12,415/14,180 cd prefixes (88%), 501 workdir (4%)",
         "2026-11-23 #240/D88: docs/WORKFLOW.md isolation example passes workdir; accepted risk, review 2026-11-30",
         "2026-11-28: 32% cd, 28% workdir (audit-only)",
-        "2026-11-29: 320/782 cd prefixes (41%), 231 workdir (30%); audit-only"
+        "2026-11-29: 320/782 cd prefixes (41%), 231 workdir (30%); audit-only",
+        "2026-12-02: 332/893 cd prefixes (37%), 291 workdir (33%); audit-only"
       ]
     },
     {
@@ -541,7 +542,8 @@ edit.
         "2026-11-23 evidence: 239 verify, 137 check:*",
         "AGENTS.md §5 verify is the gate",
         "2026-11-23 #240/D88: accepted risk, review 2026-11-30; no check can see the edit's scope",
-        "2026-11-29: 7 verify / 26 check:*; audit-only"
+        "2026-11-29: 7 verify / 26 check:*; audit-only",
+        "2026-12-02: 10 verify / 30 check:*; audit-only"
       ]
     },
     {
@@ -557,7 +559,8 @@ edit.
         "2026-11-22 evidence: sed 5,966, grep 4,951, read 1,148",
         "2026-11-23 evidence: sed 2,126 + grep 2,153 vs read 607",
         "2026-11-23 #240/D88: accepted risk, review 2026-11-30; no check can tell a file read from a pipe filter",
-        "2026-11-29: sed 48 + grep 114 vs read 70; audit-only"
+        "2026-11-29: sed 48 + grep 114 vs read 70; audit-only",
+        "2026-12-02: sed 51 + grep 114 vs read 72; audit-only"
       ]
     },
     {
@@ -674,7 +677,8 @@ edit.
         "2026-11-27: still open; #292 unchanged; no fix in the window and no new failed run to add",
         "2026-11-28: still open; #292 unchanged; 0 failed CI runs in the 1-day window; the workflow still greps `^ℹ skipped 0$` regardless of the verify exit status",
         "2026-11-29: still open; #292 unchanged; 0 failed CI runs in the 1-day window; the workflow is unchanged",
-        "2026-11-30: still open; #292 unchanged; 0 failed CI runs in the 1-day window; the workflow is unchanged"
+        "2026-11-30: still open; #292 unchanged; 0 failed CI runs in the 1-day window; the workflow is unchanged",
+        "2026-12-02: still open; #292 unchanged; 0 failed CI runs in the window; the workflow is unchanged"
       ],
       "owner": "the master",
       "reviewBy": "2026-12-07"
@@ -694,7 +698,8 @@ edit.
         "2026-11-27: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-27.log`; the suite alone passed with 0 skipped",
         "2026-11-28: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-28.log`; the suite alone passed 1,297 tests, 0 skipped",
         "2026-11-29: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-29.log`; the suite alone passed 1,297 tests, 0 skipped",
-        "2026-11-30: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-30.log` plus dsh-market state; the suite alone passed 1,297 tests, 0 skipped after the stale worktrees were pruned"
+        "2026-11-30: still open; #295 unchanged; `npm run verify` failed at the same gate on `.../logs/2026-11-30.log` plus dsh-market state; the suite alone passed 1,297 tests, 0 skipped after the stale worktrees were pruned",
+        "2026-12-02: still open; full `npm run verify` passed 1,297 tests, 0 failed, 0 skipped; F24 did not recur because the live profile was quiet during the boot, and the exclusion is unchanged"
       ],
       "owner": "the master",
       "reviewBy": "2026-12-07"
@@ -706,7 +711,7 @@ edit.
       "status": "open",
       "artifact": "docs/AUDIT.md",
       "tracking": "#300",
-      "rationale": "main has not moved since 2026-11-24: seven PRs are open, including four green audit report PRs #296, #298, #302 and #304, while the latest audit report on main is 2026-11-23. The F23/F24 ledger entries therefore exist only on those PRs. Each daily pass now carries the prior unmerged passes; this pass carries all four and opens a fifth report PR. The audit cannot approve, merge or close, so only the master's merge path can drain the queue. Proposed, not written: when a report PR is open, the next pass appends its report to that PR instead of opening another, or the audit pauses until the queue clears; the master decides.",
+      "rationale": "main has not moved since 2026-11-24: eight PRs are open, including five green audit report PRs #296, #298, #302, #304 and #308, while the latest audit report on main is 2026-11-23. The F23/F24 ledger entries therefore exist only on those PRs. Each daily pass now carries the prior unmerged passes; this pass carries all five and opens a sixth report PR. The audit cannot approve, merge or close, so only the master's merge path can drain the queue. Proposed, not written: when a report PR is open, the next pass appends its report to that PR instead of opening another, or the audit pauses until the queue clears; the master decides.",
       "evidence": [
         "2026-11-28: `git log origin/main -1` is `a9eb5b8`; main has 0 commits since 2026-11-24",
         "open: #296 (2026-11-24, head `eba4e9a`, green, open 4 days), #298 (2026-11-27, head `7965566`, green, open 1 day), #291 (product, head `27bf420`, green), #299 (arch docs, head `7e30f58`)",
@@ -714,7 +719,8 @@ edit.
         "#300 is the tracking issue; the audit does not approve, merge or close it or any of the PRs",
         "proposed decision, not written: at most one open audit report PR at a time",
         "2026-11-29: six PRs open (#303/#302/#299/#298/#296/#291); main still 0 commits since 2026-11-24; three report PRs open, this pass is the fourth",
-        "2026-11-30: seven PRs open (#304/#303/#302/#299/#298/#296/#291); main still 0 commits since 2026-11-24; four report PRs open, this pass is the fifth"
+        "2026-11-30: seven PRs open (#304/#303/#302/#299/#298/#296/#291); main still 0 commits since 2026-11-24; four report PRs open, this pass is the fifth",
+        "2026-12-02: eight PRs open (#308/#304/#303/#302/#299/#298/#296/#291); main still 0 commits since 2026-11-24; five report PRs open, this pass is the sixth"
       ],
       "owner": "the master",
       "reviewBy": "2026-12-05"
@@ -726,12 +732,13 @@ edit.
       "status": "open",
       "artifact": "scripts/guard-status.mjs",
       "tracking": "#306",
-      "rationale": "`npm run guard:status` walks every registered worktree and calls `git -C <path> rev-parse --path-format=absolute --git-path hooks` from `scripts/guard-hooks.mjs:22`. When a registered path has been removed from disk (here `/tmp/anyplugin-wt/check-52`), the child process exits 128 and `guard-status.mjs:166` throws, so the status tool prints no report and the digest says `guard: unavailable ... install state unknown`. The repo had 192 registered worktrees and 16 prunable ones. The audit pruned those 16 stale registrations as an operator cleanup; the status is current again and the guard test passes, but the probe still crashes on the next missing registered path. The guard is firing (the structured log records a live denial at 2026-12-01T02:39:15). Fix: treat a missing registered path as stale/prunable, skip its hook probe, and still report the managed block and hook; add a fixture for a registered-but-missing path.",
+      "rationale": "`npm run guard:status` walks every registered worktree and calls `git -C <path> rev-parse --path-format=absolute --git-path hooks` from `scripts/guard-hooks.mjs:22`. When a registered path has been removed from disk (here `/tmp/anyplugin-wt/check-52`), the child process exits 128 and `guard-status.mjs:166` throws, so the status tool prints no report and the digest says `guard: unavailable ... install state unknown`. The next pass found the same failure at a larger scale: 176 registered worktrees, 142 prunable, with the first removed path aborting the probe. The audit pruned those 142 stale registrations as an operator cleanup; the status is current again and the guard test passes, but the probe still crashes on the next missing registered path. This is the second consecutive pass where the status tool needed operator pruning. The guard is firing (the structured log records live denials). Fix: treat a missing registered path as stale/prunable, skip its hook probe, and still report the managed block and hook; add a fixture for a registered-but-missing path.",
       "evidence": [
         "2026-11-30 guard:status exit 1: `fatal: cannot change to '/tmp/anyplugin-wt/check-52': No such file or directory`, thrown from `scripts/guard-hooks.mjs:22` via `guard-status.mjs:166`",
         "`git worktree list` has 192 entries, 16 prunable; the first missing path aborts the whole probe",
         "2026-11-30 digest: `guard: **unavailable**: unparsable guard-status output (exit 1) ... install state unknown`; structured log still has a live denial at 2026-12-01T02:39:15",
         "2026-11-30 after `git worktree prune -v`: 16 stale registrations removed (check-52 first); `guard:status` current and the hook current; the probe still has the crash for the next missing path, so F26 stays open",
+        "2026-12-02: 176 registered / 142 prunable; `git worktree prune -v` removed 142; 34 worktrees and 0 prunable remain; `guard:status` current again",
         "#306 is the tracking issue; the audit does not fix or merge it"
       ],
       "owner": "the master",
